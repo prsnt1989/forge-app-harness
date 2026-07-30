@@ -1,0 +1,32 @@
+{
+  "kind": "module",
+  "name": "pptgen",
+  "side": "backend",
+  "description": "PowerPoint deck generation pipeline: Planner -> Content -> Designer -> Critic -> Repair. Backend emits a DeckSpec (JSON); the frontend report-renderers module turns it into a .pptx via pptxgenjs. Includes a deterministic overflow_checker. Reuse verbatim; only refine app/pptgen/domain.py.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/pptgen/__init__.py",
+    "app/pptgen/agents/__init__.py",
+    "app/pptgen/agents/supervisor.py",
+    "app/pptgen/agents/planner.py",
+    "app/pptgen/agents/content.py",
+    "app/pptgen/agents/designer.py",
+    "app/pptgen/agents/critic.py",
+    "app/pptgen/agents/repair.py",
+    "app/pptgen/ppt/__init__.py",
+    "app/pptgen/ppt/overflow_checker.py",
+    "app/pptgen/schemas/__init__.py",
+    "app/pptgen/schemas/slide_spec.py",
+    "app/pptgen/schemas/deck_spec.py",
+    "app/pptgen/schemas/critique_spec.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/pptgen/domain.py",
+      "intent": "Refine DOMAIN_CONTEXT to a one-line description of this organization and its business units so deck prompts speak the domain's language. Optionally add TEMPLATE_GUIDELINE_OVERRIDES for domain-specific deck templates. Raw context only — never canned slide text or precomputed analysis."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": ["openai"], "npm": ["pptxgenjs", "file-saver"] }
+}

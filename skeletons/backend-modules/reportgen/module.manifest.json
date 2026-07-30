@@ -1,0 +1,29 @@
+{
+  "kind": "module",
+  "name": "reportgen",
+  "side": "backend",
+  "description": "Report generation pipeline. Routes by format: DOCX/PDF -> DocPlanner -> DocContentWriter (2-agent LLM pipeline); XLSX -> SheetContentGenerator (deterministic, no LLM). Supports both docx/xlsx documents and charts-in-doc: DocSection carries an optional charts[] (ChartContent), and ChartValidatorAgent reviews chart soundness before inclusion. Backend emits a DocSpec or SheetSpec (JSON); the frontend report-renderers module turns it into a .docx/.pdf/.xlsx via docx/jspdf/exceljs. Reuse verbatim; only refine app/reportgen/domain.py.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/reportgen/__init__.py",
+    "app/reportgen/schemas.py",
+    "app/reportgen/agents/__init__.py",
+    "app/reportgen/agents/supervisor.py",
+    "app/reportgen/agents/doc_planner.py",
+    "app/reportgen/agents/doc_content.py",
+    "app/reportgen/agents/sheet_content.py",
+    "app/reportgen/agents/chart_validator.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/reportgen/domain.py",
+      "intent": "Refine DOMAIN_CONTEXT to a one-line noun phrase describing this organization (e.g. 'a Canadian aerospace landing-gear manufacturer'), and set REPORT_AUTHOR and REPORT_FOOTER so generated documents are credited and stamped correctly. Raw context only — never canned report text or precomputed analysis; the pipeline writes all narrative at runtime from live data."
+    }
+  ],
+  "requires": [],
+  "deps": {
+    "python": ["openai", "pydantic"],
+    "npm": ["docx", "exceljs", "jspdf", "jspdf-autotable", "file-saver"]
+  }
+}

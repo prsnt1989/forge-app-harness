@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "name": "file-upload-tailwind",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "File/receipt uploader (Tailwind): DocumentUploader is a click/drag-and-drop upload zone that POSTs a multipart FormData to /api/uploads through apiFetch (so X-Session-Id is attached), shows uploading/success/error states, accepts .pdf/.jpg/.jpeg/.png/.doc/.docx by default, and calls onUploaded with the stored ref/url. Styled with design tokens only (bg-card, border-border, bg-primary, text-foreground, text-muted-foreground) and lucide-react icons; nothing brand-specific baked in. Pairs with the file-upload backend module. The src/lib/upload.ts fill-slot is where the agent wraps the raw /api/uploads call for this app's entities.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/components/DocumentUploader.tsx"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/lib/upload.ts",
+      "intent": "Wrap the /api/uploads call for this app's entities (e.g. uploadReceipt(file, transactionId)); returns the stored ref to attach to a record."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": [], "npm": ["lucide-react"] }
+}

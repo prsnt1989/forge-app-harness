@@ -1,0 +1,22 @@
+{
+  "kind": "module",
+  "name": "detail-drawer",
+  "side": "frontend",
+  "track": "fluent",
+  "description": "Typed slide-in detail drawer (Fluent OverlayDrawer) + context. DetailDrawerContext holds generic { type, id } state with open(type,id)/close(); DetailDrawer maps the current type to a panel via a panel registry. A ToolEventBridge subscribes to event-bus tool-complete events and opens the drawer for the matching entity (respecting the chat-only suppression flag). The concrete per-entity DetailPanel components, header titles, and the tool->entity map are a fill-slot (detailPanels.tsx) so nothing domain-specific is baked in.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/contexts/DetailDrawerContext.tsx",
+    "src/components/detail/DetailDrawer.tsx",
+    "src/components/detail/ToolEventBridge.tsx"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/components/detail/detailPanels.tsx",
+      "intent": "Provide the domain's detail panels and wiring: DETAIL_PANELS (entity kind -> panel component taking {id}, fetching + rendering that record with Fluent components), DETAIL_TITLES (entity kind -> drawer header title), and DRAWER_TOOL_MAP (agent tool name -> { type, idArg } so ToolEventBridge opens the right panel when a lookup tool completes). Keep the exported names and prop shapes."
+    }
+  ],
+  "requires": ["event-bus"],
+  "deps": { "python": [], "npm": ["@fluentui/react-components", "@fluentui/react-icons"] }
+}

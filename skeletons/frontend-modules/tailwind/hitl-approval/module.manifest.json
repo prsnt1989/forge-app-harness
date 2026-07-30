@@ -1,0 +1,24 @@
+{
+  "kind": "module",
+  "name": "hitl-approval",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "Human-in-the-loop control surfaces (Tailwind): ApprovalDialog (approve/deny a paused-pipeline interrupt, with affected-items list and overridable button copy), RequestChangesModal (collect -> review -> submit a batch of change requests), AgentActivity (live per-agent step feed with running/done/failed states and optional label maps), SkillsPanel (agent skills registry, highlighting skills active in the current phase), and PhaseTimeline (numbered progress stepper; phase list is a prop with a generic default). Ships shared HITL types (src/lib/hitl.ts: PendingInterrupt, AgentActivity, SkillInfo, listSkills) and the shadcn ui primitives it needs (button, badge, input, card). Domain phase/agent names and route wiring are passed as props — nothing baked in.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/lib/hitl.ts",
+    "src/components/ui/button.tsx",
+    "src/components/ui/badge.tsx",
+    "src/components/ui/input.tsx",
+    "src/components/ui/card.tsx",
+    "src/components/hitl/ApprovalDialog.tsx",
+    "src/components/hitl/RequestChangesModal.tsx",
+    "src/components/hitl/AgentActivity.tsx",
+    "src/components/hitl/SkillsPanel.tsx",
+    "src/components/hitl/PhaseTimeline.tsx"
+  ],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": [], "npm": ["lucide-react"] }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "name": "chat-sessions",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "Multi-session chat store (useSyncExternalStore) + a sessions list/switch. Ships an external store keyed by session id (getSession/updateSession/newSession/clearSession/deleteSession/listSessions) so the UI can hold several conversations and switch between them, re-rendering via useSessionVersion() without prop-drilling. Composes with the chat-tailwind panel; persistence across reloads is a fill-slot (src/lib/chatHistory.ts) backed by localStorage or the backend /api/session store.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/context/SessionStore.tsx"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/lib/chatHistory.ts",
+      "intent": "Persist/list chat sessions for this app — save each session's messages (via the backend /api/session store or localStorage) and expose list/load/new so the chat UI can switch between past conversations."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": [], "npm": [] }
+}

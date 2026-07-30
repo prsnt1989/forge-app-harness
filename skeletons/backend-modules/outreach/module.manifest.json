@@ -1,0 +1,27 @@
+{
+  "kind": "module",
+  "name": "outreach",
+  "side": "backend",
+  "description": "Outreach specialist multi-agent pipeline: Strategist -> Copywriter -> AgendaBuilder -> Scheduler -> Reviewer, with a repair loop that revises emails until the reviewer passes. Produces an OutreachSpec (strategy, personalized emails, meeting agenda, follow-up cadence, quality review). Reuse verbatim; only refine app/outreach/domain.py to speak the organization's language.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/outreach/__init__.py",
+    "app/outreach/schemas.py",
+    "app/outreach/agents/__init__.py",
+    "app/outreach/agents/supervisor.py",
+    "app/outreach/agents/strategist.py",
+    "app/outreach/agents/copywriter.py",
+    "app/outreach/agents/agenda_builder.py",
+    "app/outreach/agents/scheduler.py",
+    "app/outreach/agents/reviewer.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/outreach/domain.py",
+      "intent": "Refine DOMAIN_CONTEXT to a one-line noun phrase naming the organization on whose behalf the outreach is sent (e.g. 'ACME Capital, a private-markets investment firm'), so the strategist / copywriter / agenda-builder / reviewer prompts speak the domain's language. Raw context only — never canned email copy, value propositions, or precomputed strategy; the pipeline generates all outreach content at runtime."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": ["openai", "pydantic"], "npm": [] }
+}

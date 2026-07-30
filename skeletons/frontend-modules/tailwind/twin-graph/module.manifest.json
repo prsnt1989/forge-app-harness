@@ -1,0 +1,24 @@
+{
+  "kind": "module",
+  "name": "twin-graph",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "React Flow entity-graph explorer (Tailwind). TwinGraph renders entity types as cards and relationships as labelled edges, with Dagre auto-layout, fit/re-layout toolbar, minimap, isolated-node + dropped-edge warnings, and a slide-in detail panel (properties, backing table, primary key, inbound/outbound relationships, cardinality). Generic 'entity graph' naming with no domain branding. Ships the EntityType/EntityRelationship type model (src/lib/entityGraph.ts) and a bundled ui/badge primitive; imports layoutGraph from '@/lib/graphLayout'. The data loader is a fill-slot so the domain's fetch/shape isn't baked in.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/lib/entityGraph.ts",
+    "src/components/ui/badge.tsx",
+    "src/components/twin/EntityNode.tsx",
+    "src/components/twin/GraphDetailPanel.tsx",
+    "src/components/twin/TwinGraph.tsx"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/lib/entityGraphData.ts",
+      "intent": "Implement getEntityGraph(scopeId): fetch/assemble this domain's entity types + relationships and return them as EntityGraphData (object_types[] + relationships[] per src/lib/entityGraph.ts). Map real API fields onto EntityType (api_name, display_name, properties, backing_table, primary_key, icon) and EntityRelationship (from_object_type, to_object_type, cardinality). Throwing 'API error: 404' or returning empty object_types shows the viewer's friendly empty state."
+    }
+  ],
+  "requires": ["graph-layout"],
+  "deps": { "python": [], "npm": ["@xyflow/react", "@dagrejs/dagre", "lucide-react"] }
+}

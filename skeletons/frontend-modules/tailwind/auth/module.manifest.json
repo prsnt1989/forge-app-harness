@@ -1,0 +1,22 @@
+{
+  "kind": "module",
+  "name": "auth-tailwind",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "Persona-based auth for the Tailwind frontend. AuthContext (AuthProvider with login(persona)/logout()/isAuthenticated/currentUser, persisted in localStorage keyed `{{project_slug}}_auth_user`), ProtectedRoute (redirects to /login when unauthenticated, and to the persona's first allowedPage when the current path isn't allowed), and a persona-select Login page (grid of persona cards styled with design tokens + lucide-react icons). personas.ts is a fill-slot: the app's persona list (id, name, role, allowedPages[], allowedTools[], welcomeMessage) that nav + route-gating read from. Wrap the app in <AuthProvider> (in App.tsx or main.tsx) and gate routes with <ProtectedRoute path=...>.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/context/AuthContext.tsx",
+    "src/components/ProtectedRoute.tsx",
+    "src/pages/Login.tsx"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/lib/personas.ts",
+      "intent": "The app's persona list (id, name, role, allowedPages[], allowedTools[], welcomeMessage) — one entry per persona from the interview; nav + route-gating read from here."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": [], "npm": ["react-router-dom", "lucide-react"] }
+}

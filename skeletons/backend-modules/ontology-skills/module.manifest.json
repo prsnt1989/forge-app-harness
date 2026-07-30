@@ -1,0 +1,22 @@
+{
+  "kind": "module",
+  "name": "ontology-skills",
+  "side": "backend",
+  "description": "The 9 phase-scoped SKILL.md packages from ontology-builder (requirements-intake, domain-research, ontology-design-patterns, graph-connectivity, actions-and-permissions, validation-heuristics, generation-provisioning, nl-to-sql, ontology-update-management). Loaded via the backend skeleton's app/skills.py SkillsProvider. Guidance only — never data. Used by the M6 ontology-builder regeneration; other domains supply their own skills.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "skills/requirements-intake/SKILL.md",
+    "skills/domain-research/SKILL.md",
+    "skills/ontology-design-patterns/SKILL.md",
+    "skills/graph-connectivity/SKILL.md",
+    "skills/actions-and-permissions/SKILL.md",
+    "skills/validation-heuristics/SKILL.md",
+    "skills/generation-provisioning/SKILL.md",
+    "skills/nl-to-sql/SKILL.md",
+    "skills/ontology-update-management/SKILL.md"
+  ],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": [], "npm": [] }
+}

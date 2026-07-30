@@ -1,0 +1,18 @@
+{
+  "kind": "module",
+  "name": "chat-tailwind",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "Presentational chat panel (Tailwind). Fully controlled: props are messages[], onSend(text), loading, plus optional empty-state/placeholder copy. Renders markdown (react-markdown + remark-gfm), a typing indicator, and a rich 'specialist' payload per assistant message — generated SQL block, summary table (first 10 rows), key-insights list, critical/warning validation issues, and clickable follow-up prompt chips. Ships the Message/SpecialistData types (src/lib/chatTypes.ts) and the button + badge ui primitives. No transport logic and no branding — pair with the skeleton's agui.ts or any send handler.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/lib/chatTypes.ts",
+    "src/components/ui/button.tsx",
+    "src/components/ui/badge.tsx",
+    "src/components/chat/ChatPanel.tsx"
+  ],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": [], "npm": ["react-markdown", "remark-gfm", "lucide-react"] }
+}

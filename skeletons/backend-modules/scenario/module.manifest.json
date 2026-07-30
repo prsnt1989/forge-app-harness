@@ -1,0 +1,35 @@
+{
+  "kind": "module",
+  "name": "scenario",
+  "side": "backend",
+  "description": "Supply-chain scenario analysis, two cooperating packages. app/scenario is the deterministic quantitative engine (ScenarioSupervisor orchestrating demand_analyzer -> inventory_simulator -> supply_evaluator -> production_checker -> kpi_projector, plus an optional LLM analyst). app/scenario_llm is the LLM pipeline (LLMScenarioSupervisor orchestrating planner -> impact_analyzer -> mitigation_designer -> risk_assessor -> synthesizer); its impact_analyzer imports and runs the quantitative ScenarioSupervisor, so BOTH packages must be installed together. The quantitative engine expects a host-app data service at app/data/service.py (DataService) as its integration point. Reuse verbatim; tune app/scenario/domain.py (the single fill-slot backing both packages).",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/scenario/__init__.py",
+    "app/scenario/schemas.py",
+    "app/scenario/supervisor.py",
+    "app/scenario/analyst.py",
+    "app/scenario/demand_analyzer.py",
+    "app/scenario/inventory_simulator.py",
+    "app/scenario/supply_evaluator.py",
+    "app/scenario/production_checker.py",
+    "app/scenario/kpi_projector.py",
+    "app/scenario_llm/__init__.py",
+    "app/scenario_llm/supervisor.py",
+    "app/scenario_llm/planner.py",
+    "app/scenario_llm/impact_analyzer.py",
+    "app/scenario_llm/category_normalizer.py",
+    "app/scenario_llm/mitigation_designer.py",
+    "app/scenario_llm/risk_assessor.py",
+    "app/scenario_llm/synthesizer.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/scenario/domain.py",
+      "intent": "Single domain fill-slot for BOTH scenario packages. Refine DOMAIN_CONTEXT (one-line description of the organization used in every agent prompt), DOMAIN_PROFILE (richer framing: business units, product lines, programs, key suppliers, sites, and the terminology analysts should use), and SCENARIO_CATEGORIES / CATEGORY_ALIASES (the product/material category taxonomy the engine reasons over, plus fuzzy aliases for loose LLM category names). Raw context only — never precomputed analysis or canned findings. NOTE: beyond this file the builder also tunes the deterministic calculators (demand_analyzer, inventory_simulator, supply_evaluator, production_checker, kpi_projector) and the LLM planner's scenario_type taxonomy per domain; those are domain logic, not this fill-slot."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": ["openai", "pydantic"], "npm": [] }
+}

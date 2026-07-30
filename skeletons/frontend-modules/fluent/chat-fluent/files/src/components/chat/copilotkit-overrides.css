@@ -1,0 +1,194 @@
+/* CopilotChat visual overrides for the app chat panel.
+   Swap the accent colors below for the project's brand palette. */
+
+/* Hide CopilotKit's floating dev/telemetry widget and its built-in header.
+   NOTE: do NOT hide .poweredByContainer — in recent CopilotKit that class is a
+   modifier on .copilotKitInputContainer (the input-box wrapper), so hiding it
+   removes the entire input box once the "Powered by" badge activates. */
+cpk-web-inspector {
+  display: none !important;
+}
+.app-chat .copilotKitHeader {
+  display: none !important;
+}
+
+.app-chat {
+  --copilot-kit-primary-color: #2563eb;
+  --copilot-kit-background-color: #ffffff;
+  --copilot-kit-secondary-color: #1b1b1b;
+  --copilot-kit-secondary-contrast-color: #1a1a1a;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  height: 100%;
+}
+
+/* small bottom margin so the input isn't flush against the panel edge */
+.app-chat .copilotKitInput {
+  margin-bottom: 12px;
+}
+
+.app-chat .copilotKitMessage.copilotKitUserMessage {
+  background-color: #e8f0fe !important;
+  color: #1a1a1a !important;
+  border-radius: 18px;
+  padding: 10px 16px;
+  font-size: 14px;
+  max-width: 80%;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage {
+  background: rgb(249, 249, 249) !important;
+  border-radius: 8px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.14), 0px 0px 2px rgba(0, 0, 0, 0.12);
+  padding: 20px !important;
+  max-width: 80%;
+  min-width: 300px;
+}
+
+.app-chat .copilotKitParagraph {
+  font-size: 16px !important;
+  line-height: 22px !important;
+  margin-bottom: 10px;
+}
+
+.app-chat h1.copilotKitMarkdownElement {
+  font-size: 20px !important;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.app-chat h2.copilotKitMarkdownElement {
+  font-size: 18px !important;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.app-chat h3.copilotKitMarkdownElement {
+  font-size: 16px !important;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage strong {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.app-chat ul.copilotKitMarkdownElement,
+.app-chat ol.copilotKitMarkdownElement {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+
+.app-chat li.copilotKitMarkdownElement {
+  font-size: 16px;
+  line-height: 22px;
+  margin-bottom: 4px;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage table {
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-size: 14px;
+  width: 100%;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage td,
+.app-chat .copilotKitMessage.copilotKitAssistantMessage th {
+  border: 1px solid #ccc;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage th {
+  font-weight: 600;
+  background: #f7f8fa;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage [class*="toolCall"],
+.app-chat [data-copilotkit-tool-call] {
+  border-left: none;
+  padding-left: 0;
+  margin: 4px 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.app-chat .copilotKitMessages footer .suggestions .suggestion {
+  font-weight: 600 !important;
+  line-height: 24px;
+  border-radius: 4px !important;
+  padding: 2px 10px !important;
+  background: #e8f0fe !important;
+  color: black !important;
+  font-style: italic;
+  font-size: 13px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.app-chat .copilotKitMessages footer .suggestions .suggestion:hover {
+  background: #cfe0fd !important;
+  text-decoration: underline;
+}
+
+.app-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0 6px;
+}
+
+.app-chat-suggestion-chip {
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  border-radius: 4px;
+  padding: 2px 10px;
+  background: #e8f0fe;
+  color: black;
+  font-style: italic;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background 0.15s ease;
+}
+
+.app-chat-suggestion-chip:hover {
+  background: #cfe0fd;
+  text-decoration: underline;
+}
+
+.app-chat .copilotKitInput button[type="submit"],
+.app-chat button[type="submit"] {
+  background-color: #2563eb !important;
+  color: #fff !important;
+  border-radius: 50%;
+}
+
+.app-chat .copilotKitInput button[type="submit"]:hover,
+.app-chat button[type="submit"]:hover {
+  background-color: #1d4ed8 !important;
+}
+
+.app-chat .copilotKitInput textarea,
+.app-chat textarea {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+}
+
+[dir="rtl"] .app-chat .copilotKitMessage.copilotKitUserMessage {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.app-chat .copilotKitCodeBlock {
+  border-radius: 6px;
+  margin: 8px 0;
+}
+
+.app-chat .copilotKitMessage.copilotKitAssistantMessage hr {
+  border: none;
+  border-top: 1px solid #e8e8e8;
+  margin: 12px 0;
+}

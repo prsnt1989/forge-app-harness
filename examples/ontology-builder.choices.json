@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "project": {
+    "name": "Ontology Builder",
+    "slug": "ontology_builder",
+    "outputDir": "../ontology-builder-regen"
+  },
+  "harnessBrain": { "provider": "anthropic", "model": "", "baseURL": "", "maxSteps": 40 },
+  "generatedApp": {
+    "backend": {
+      "framework": "maf-fastapi",
+      "python": "3.11",
+      "datastore": "sqlite",
+      "sessionStore": "json-file",
+      "hitlApproval": true,
+      "mcpServers": []
+    },
+    "llm": {
+      "provider": "azure-openai",
+      "clientClass": "OpenAIChatCompletionClient",
+      "deployment": "gpt-4o",
+      "apiVersion": "2025-03-01-preview"
+    },
+    "frontend": {
+      "buildTool": "vite-react-ts",
+      "uiKit": "tailwind",
+      "aguiTransport": "raw-agui-sse",
+      "charts": "recharts",
+      "graph": "reactflow-dagre"
+    },
+    "skills": {
+      "enabled": true,
+      "packages": [
+        "requirements-intake", "domain-research", "ontology-design-patterns",
+        "graph-connectivity", "actions-and-permissions", "validation-heuristics",
+        "generation-provisioning", "nl-to-sql", "ontology-update-management"
+      ]
+    },
+    "modules": {
+      "backend": ["datastore", "ontology-skills"],
+      "frontend": ["twin-graph", "hitl-approval", "chat"]
+    },
+    "syntheticData": { "mode": "llm-generated-raw", "rowsPerTable": [15, 25] },
+    "deploy": { "target": "azure-container-apps", "scripts": ["deploy.sh", "redeploy.sh"], "compose": true }
+  }
+}

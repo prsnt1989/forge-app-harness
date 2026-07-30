@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "project": {
+    "name": "RWA Finance E2E",
+    "slug": "rwa_finance_e2e",
+    "outputDir": "/tmp/rwa_e2e"
+  },
+  "harnessBrain": {
+    "provider": "azure",
+    "model": "gpt-5.4-mini",
+    "baseURL": "",
+    "maxSteps": 48
+  },
+  "generatedApp": {
+    "backend": {
+      "framework": "maf-fastapi",
+      "python": "3.11",
+      "datastore": "sqlite",
+      "sessionStore": "json-file",
+      "hitlApproval": true,
+      "mcpServers": []
+    },
+    "llm": {
+      "provider": "azure-openai",
+      "clientClass": "OpenAIChatCompletionClient",
+      "deployment": "gpt-5.4-mini",
+      "apiVersion": "2025-03-01-preview"
+    },
+    "frontend": {
+      "buildTool": "vite-react-ts",
+      "uiKit": "tailwind",
+      "aguiTransport": "raw-agui-sse",
+      "charts": "recharts",
+      "graph": "none"
+    },
+    "skills": {
+      "enabled": false,
+      "packages": []
+    },
+    "modules": {
+      "backend": [
+        "datastore",
+        "presentation",
+        "reportgen",
+        "auth",
+        "report-store",
+        "file-upload"
+      ],
+      "frontend": [
+        "auth",
+        "chat",
+        "chat-sessions",
+        "file-upload",
+        "hitl-approval",
+        "report-renderers",
+        "event-bus",
+        "exec-result"
+      ]
+    },
+    "syntheticData": {
+      "mode": "llm-generated-raw",
+      "rowsPerTable": [
+        15,
+        25
+      ]
+    },
+    "deploy": {
+      "target": "azure-container-apps",
+      "scripts": [
+        "deploy.sh",
+        "redeploy.sh"
+      ],
+      "compose": true
+    }
+  }
+}

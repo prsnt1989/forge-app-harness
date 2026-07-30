@@ -1,0 +1,16 @@
+{
+  "kind": "module",
+  "name": "file-upload",
+  "side": "backend",
+  "description": "File/receipt upload capability. storage.py ships a generalized BlobStorageService: saves uploaded bytes to Azure Blob Storage when AZURE_STORAGE_CONNECTION_STRING is set, otherwise falls back to a local `deployment/uploads/` directory so it works with no cloud config. routes.py exposes an APIRouter with POST /api/uploads (FastAPI UploadFile + optional Form fields entity_type/entity_id) returning {ref, url, filename}, and GET /api/uploads/{ref} to fetch a stored file. WIRING: in the agent's register_agent do `from app.uploads.routes import router as uploads_router` then `app.include_router(uploads_router)`. Optional env: AZURE_STORAGE_CONNECTION_STRING, AZURE_STORAGE_CONTAINER (default 'uploads').",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/uploads/__init__.py",
+    "app/uploads/storage.py",
+    "app/uploads/routes.py"
+  ],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": ["azure-storage-blob"], "npm": [] }
+}

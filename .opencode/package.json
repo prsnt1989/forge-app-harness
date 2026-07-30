@@ -1,0 +1,6 @@
+{
+  "//": "Pin @opencode-ai/plugin to the EXACT installed opencode binary version (opencode --version). A mismatch (e.g. plugin 1.17.x vs binary 1.18.x) can break the plugin/tool API. When you upgrade the opencode binary, bump this to match and re-run `npm install` here AND in ~/.config/opencode.",
+  "dependencies": {
+    "@opencode-ai/plugin": "1.18.4"
+  }
+}

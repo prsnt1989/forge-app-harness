@@ -1,0 +1,26 @@
+{
+  "kind": "skeleton",
+  "name": "ops-shared",
+  "description": "Shared ops: 2-service docker-compose (nginx frontend proxying /api -> internal FastAPI), backend + frontend Dockerfiles, templated nginx.conf, deploy.sh/redeploy.sh, and the generated app's .env.example.",
+  "root": "files",
+  "params": [
+    { "key": "project_name", "required": true },
+    { "key": "project_slug", "required": true },
+    { "key": "backend_port", "default": 8000 },
+    { "key": "azure_deployment", "default": "gpt-5.4-mini" },
+    { "key": "azure_api_version", "default": "2025-03-01-preview" }
+  ],
+  "fixedFiles": [
+    "README.md",
+    "docker-compose.yml",
+    "docker/backend/Dockerfile",
+    "docker/frontend/Dockerfile",
+    "docker/frontend/nginx.conf",
+    "deploy.sh",
+    "redeploy.sh",
+    ".env.example",
+    ".gitignore"
+  ],
+  "fillSlots": [],
+  "deps": { "python": [], "npm": [] }
+}

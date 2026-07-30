@@ -1,0 +1,18 @@
+{
+  "kind": "module",
+  "name": "event-bus",
+  "side": "frontend",
+  "track": "agnostic",
+  "description": "Agent -> UI custom-event bus. Window CustomEvents (namespaced 'app:*') fire as agent tool-calls start/finish; UI surfaces subscribe. Ships: tool-start/complete dispatchers with per-toolCallId de-dupe, setPendingChatMessage + consumePendingChatMessage for cross-component chat injection, a time-windowed side-effect suppression flag (chat-only 'ask about this' bursts), and useAgentNavigation() — a debounced hook that routes when a tool burst settles. The route table is a fill-slot so the domain's tool->route map is not baked in. Transport-only, no branding, no UI kit.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": ["src/lib/eventBus.ts"],
+  "fillSlots": [
+    {
+      "path": "src/lib/agentNavigation.ts",
+      "intent": "Implement resolveNavigation(tools): map this app's agent tool-call names to the route each should navigate to when its burst settles. Return the route path (e.g. '/reports') or null to stay put (detail-lookup tools that only open a drawer must return null). Keep the ToolCall interface. This is the only place the domain's tool names + route table live; eventBus.ts imports it."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": [], "npm": ["react-router-dom"] }
+}

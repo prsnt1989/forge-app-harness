@@ -1,0 +1,46 @@
+{
+  "kind": "skeleton",
+  "name": "raw-agui-tailwind-frontend",
+  "description": "Vite + React + TypeScript + Tailwind frontend spine using a raw AG-UI SSE client (no CopilotKit runtime). Ships the generic AG-UI transport, theme, and an app shell; domain pages/components come from frontend-modules + fill-slots. This is the ontology-builder-style variant.",
+  "root": "files",
+  "params": [
+    { "key": "project_name", "required": true },
+    { "key": "project_slug", "required": true },
+    { "key": "frontend_port", "default": 3000 },
+    { "key": "backend_port", "default": 8000 }
+  ],
+  "fixedFiles": [
+    "package.json",
+    "index.html",
+    "vite.config.ts",
+    "tsconfig.json",
+    "src/main.tsx",
+    "src/index.css",
+    "src/lib/agui.ts",
+    "src/lib/api.ts",
+    "src/lib/theme.tsx",
+    "src/lib/utils.ts",
+    "src/lib/session.ts",
+    "src/components/ui/card.tsx",
+    "src/components/ui/badge.tsx",
+    "src/components/ui/button.tsx",
+    "src/components/ui/input.tsx",
+    "src/components/AppShell.tsx",
+    "src/pages/_ExampleDashboard.tsx",
+    "src/pages/_ExampleListDetail.tsx",
+    "src/pages/_ExampleForm.tsx",
+    "src/pages/_ExampleApproval.tsx",
+    "src/pages/_ExampleAdminTable.tsx",
+    "src/pages/_ExampleReport.tsx"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/App.tsx",
+      "intent": "Compose the app SHELL ONLY: AuthProvider + BrowserRouter + <AppShell> (import from @/components/AppShell — the shipped sidebar+header layout) wrapping <Routes> that map each screen's route to its src/pages/*.tsx page under <ProtectedRoute>. Build the AppShell `nav` from the signed-in persona's allowedPages (route-gating), pass brand + user + onSignOut. Do NOT put page bodies here — each page lives in its own src/pages/*.tsx and MUST mirror the matching reference: _ExampleDashboard (dashboard), _ExampleListDetail (list-detail), _ExampleForm (create-form), _ExampleApproval (approval-inbox), _ExampleAdminTable (admin-table), _ExampleReport (report). Every page fetches live data + uses tokens/components-ui only."
+    }
+  ],
+  "deps": {
+    "python": [],
+    "npm": ["react", "react-dom", "react-router-dom", "tailwindcss", "@tailwindcss/vite", "lucide-react", "react-markdown", "remark-gfm"]
+  }
+}

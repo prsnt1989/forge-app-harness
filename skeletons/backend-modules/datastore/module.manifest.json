@@ -1,0 +1,19 @@
+{
+  "kind": "module",
+  "name": "datastore",
+  "side": "backend",
+  "description": "Datastore with LLM-generated RAW synthetic data. base.py (TableDefinition/Column + backend ABC), sqlite_backend.py (aiosqlite), schema_generator.py (object model -> DDL), seed_generator.py (generates 15-25 RAW rows/table via LLM respecting FK/CHECK/enum — the canonical 'raw data, no mimicry' engine), migration_manager.py. Generator LOGIC is fixed; the DATA it produces is generated at build/runtime, never hand-authored. Requires the backend skeleton's app/shared/llm_client.py.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/datastore/__init__.py",
+    "app/datastore/base.py",
+    "app/datastore/sqlite_backend.py",
+    "app/datastore/schema_generator.py",
+    "app/datastore/seed_generator.py",
+    "app/datastore/migration_manager.py"
+  ],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": ["aiosqlite"], "npm": [] }
+}

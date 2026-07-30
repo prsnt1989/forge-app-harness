@@ -1,0 +1,21 @@
+{
+  "kind": "module",
+  "name": "chat-fluent",
+  "side": "frontend",
+  "track": "fluent",
+  "description": "CopilotKit CopilotChat wrapper (Fluent track). Wraps <CopilotChat> with: a CleanAssistantMessage that strips stray inline citation tokens, auto-suggestion chips, and per-tool render callbacks that show an inline progress row AND fire event-bus tool-start/complete events so navigation + detail drawers can react. Also supports programmatic message injection (consumes a pending chat message and listens for the send-chat-message event) by driving CopilotKit's own textarea. Ships neutral copilotkit-overrides.css (class prefix 'app-chat', swap the accent colors). Labels (title/placeholder/initial) are props. The tool registry is a fill-slot so the domain's tool names aren't baked in.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/components/chat/ChatPanel.tsx",
+    "src/components/chat/copilotkit-overrides.css"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/lib/agentTools.ts",
+      "intent": "Populate TOOLS with this app's agent tool registry: for each backend tool the chat should show inline progress for, give { name, description, agent (short label), label (working… line), color {bg, accent} }. The chat renders a progress row per tool-call and emits event-bus events keyed by tool name; keep the AgentTool shape."
+    }
+  ],
+  "requires": ["event-bus"],
+  "deps": { "python": [], "npm": ["@copilotkit/react-ui", "@copilotkit/react-core"] }
+}

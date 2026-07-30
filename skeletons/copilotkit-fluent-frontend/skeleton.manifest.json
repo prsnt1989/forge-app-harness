@@ -1,0 +1,45 @@
+{
+  "kind": "skeleton",
+  "name": "copilotkit-fluent-frontend",
+  "description": "Vite + React + TypeScript + Fluent UI 9 frontend spine driven by CopilotKit. Runs a Node AG-UI↔CopilotKit runtime bridge (server/copilotkit-runtime.ts) alongside Vite; the browser talks to /api/copilotkit and the bridge proxies to the backend AG-UI agent. Ships the generic transport (session helper, runtime bridge), Fluent theming hooks, and CopilotKit chat CSS overrides; domain pages/components + the composed App shell come from frontend-modules + fill-slots. This is the default generated-app frontend variant (used by 4 of 6 reference projects).",
+  "root": "files",
+  "params": [
+    { "key": "project_name", "required": true },
+    { "key": "project_slug", "required": true },
+    { "key": "frontend_port", "default": 3000 },
+    { "key": "backend_port", "default": 8000 }
+  ],
+  "fixedFiles": [
+    "package.json",
+    "index.html",
+    "vite.config.ts",
+    "tsconfig.json",
+    "src/main.tsx",
+    "src/index.css",
+    "src/copilotkit-overrides.css",
+    "src/lib/session.ts",
+    "server/copilotkit-runtime.ts"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/App.tsx",
+      "intent": "Compose the app: wrap everything in the CopilotKit provider (runtimeUrl=\"/api/copilotkit\", agent=\"{{project_slug}}_orchestrator\", threadId=session id from src/lib/session.ts, headers include X-Session-Id) and a Fluent UI FluentProvider (pick/derive a theme via createLightTheme). Inside, render the app shell (nav + main content + a CopilotKit chat panel using the .copilot-chat class) and wire the domain pages/routes. Reuse the app-shell and chat frontend-modules rather than writing layout or the chat surface from scratch."
+    }
+  ],
+  "deps": {
+    "python": [],
+    "npm": [
+      "@ag-ui/client",
+      "@copilotkit/react-core",
+      "@copilotkit/react-ui",
+      "@copilotkit/runtime",
+      "@fluentui/react-components",
+      "@fluentui/react-icons",
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "react-markdown",
+      "remark-gfm"
+    ]
+  }
+}

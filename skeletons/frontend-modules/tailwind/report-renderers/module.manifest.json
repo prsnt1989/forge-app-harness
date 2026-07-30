@@ -1,0 +1,25 @@
+{
+  "kind": "module",
+  "name": "report-renderers",
+  "side": "frontend",
+  "track": "tailwind",
+  "description": "Client-side report renderers (Tailwind). Turns the DocSpec/SheetSpec JSON emitted by the backend `reportgen` pipeline into downloadable files: renderDoc (.docx via docx), renderPDF (.pdf via jspdf), renderSheet (.xlsx via exceljs). Ships the spec types (src/reports/types.ts, mirroring reportgen's schemas.py), a report-store client (src/reports/index.ts → /api/reports*), and a self-contained optional logo (src/reports/logo.ts, base64, no binary asset). Pairs with the `report-store` backend module for archival/listing. The Reports.tsx report-builder page is a fill-slot the builder tailors to the app's report catalog.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "src/reports/index.ts",
+    "src/reports/types.ts",
+    "src/reports/logo.ts",
+    "src/docx/renderer.ts",
+    "src/xlsx/renderer.ts",
+    "src/pdf/renderer.ts"
+  ],
+  "fillSlots": [
+    {
+      "path": "src/pages/Reports.tsx",
+      "intent": "The report-builder page for this app: list report templates (e.g. monthly_ledger), let the user pick + configure, call the backend report endpoint, preview the returned spec, and download via renderSheet/renderDoc/renderPdf. Style with design tokens."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": [], "npm": ["docx", "exceljs", "jspdf", "jspdf-autotable", "file-saver", "@types/file-saver"] }
+}

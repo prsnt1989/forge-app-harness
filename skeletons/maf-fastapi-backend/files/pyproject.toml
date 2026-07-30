@@ -1,0 +1,23 @@
+[project]
+name = "{{project_slug}}"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]{{dep_fastapi}}",
+    "agent-framework{{dep_agent_framework}}",
+    "agent-framework-ag-ui{{dep_agent_framework_ag_ui}}",
+    "mcp{{dep_mcp}}",
+    "openai{{dep_openai}}",
+    "pydantic{{dep_pydantic}}",
+    "pydantic-settings{{dep_pydantic_settings}}",
+    "pyyaml{{dep_pyyaml}}",
+    "python-dotenv{{dep_python_dotenv}}",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]

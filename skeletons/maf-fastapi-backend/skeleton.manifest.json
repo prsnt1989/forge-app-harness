@@ -1,0 +1,51 @@
+{
+  "kind": "skeleton",
+  "name": "maf-fastapi-backend",
+  "description": "FastAPI + Microsoft Agent Framework backend spine: config seam, LLM (Azure OpenAI) client seam, session store, skills loader, and app entrypoint. Domain specialists, data model, and synthetic data are fill-slots.",
+  "root": "files",
+  "params": [
+    { "key": "project_name", "description": "Human-readable app name", "required": true },
+    { "key": "project_slug", "description": "snake_case package/id slug", "required": true },
+    { "key": "backend_port", "description": "FastAPI port", "default": 8000 },
+    { "key": "frontend_port", "description": "Frontend dev port (for CORS)", "default": 3000 },
+    { "key": "azure_deployment", "description": "Azure OpenAI deployment name", "default": "gpt-4o" },
+    { "key": "azure_api_version", "description": "Azure OpenAI API version", "default": "2025-03-01-preview" },
+    { "key": "datastore_backend", "description": "sqlite | postgres | none", "default": "none" },
+    { "key": "session_store", "description": "memory | json-file", "default": "memory" }
+  ],
+  "fixedFiles": [
+    "pyproject.toml",
+    "app/__init__.py",
+    "app/config.py",
+    "app/shared/__init__.py",
+    "app/shared/maf_client.py",
+    "app/shared/llm_client.py",
+    "app/session_store.py",
+    "app/skills.py",
+    "app/main.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/agent.py",
+      "intent": "Build the MAF orchestrator agent for this domain: persona/system instructions, the @tool specialist functions, and routing. Reuse supervisor pipelines from backend-modules where the plan selected them (import, do not reimplement)."
+    },
+    {
+      "path": "app/domain/models.py",
+      "intent": "Pydantic models for the domain entities described in the plan's data model. Raw data shapes only — no precomputed analysis."
+    }
+  ],
+  "deps": {
+    "python": [
+      "fastapi[standard]",
+      "agent-framework",
+      "agent-framework-ag-ui",
+      "mcp",
+      "openai",
+      "pydantic",
+      "pydantic-settings",
+      "pyyaml",
+      "python-dotenv"
+    ],
+    "npm": []
+  }
+}

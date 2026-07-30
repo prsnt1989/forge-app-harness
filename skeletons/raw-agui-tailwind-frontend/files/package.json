@@ -1,0 +1,36 @@
+{
+  "name": "{{project_slug}}-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port {{frontend_port}}",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "{{dep_dagrejs_dagre}}",
+    "@xyflow/react": "{{dep_xyflow_react}}",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "{{dep_lucide_react}}",
+    "react": "{{dep_react}}",
+    "react-dom": "{{dep_react_dom}}",
+    "react-markdown": "{{dep_react_markdown}}",
+    "react-router-dom": "{{dep_react_router_dom|^7.1.1}}",
+    "remark-gfm": "{{dep_remark_gfm}}",
+    "recharts": "{{dep_recharts}}",
+    "tailwind-merge": "^2.5.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "{{dep_tailwindcss_vite}}",
+    "@tailwindcss/typography": "^0.5.15",
+    "tw-animate-css": "^1.2.5",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "tailwindcss": "{{dep_tailwindcss}}",
+    "typescript": "{{dep_typescript}}",
+    "vite": "{{dep_vite}}"
+  }
+}

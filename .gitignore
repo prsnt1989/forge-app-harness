@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+.agent-harness/
+.harness/
+_apps/
+.venv/
+*.log
+.DS_Store

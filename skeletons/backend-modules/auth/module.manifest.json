@@ -1,0 +1,20 @@
+{
+  "kind": "module",
+  "name": "auth",
+  "side": "backend",
+  "description": "Demo-grade authentication + persona registry. routes.py exposes a FastAPI APIRouter with POST /api/auth/login (accepts {username?, password?, persona?}; validates credentials against app.config settings or a domain default, or accepts a known persona id) and GET /api/auth/personas (returns the persona registry from domain.py). Credentials are read from settings/domain defaults — no hardcoded secrets beyond a demo default. The router is NOT auto-mounted: because the spine's main.py calls app.agent.register_agent(app), the agent fill-slot (app/agent.py) must include the router, e.g. `from app.auth.routes import router as auth_router; app.include_router(auth_router)` (or call `from app.auth.routes import register_auth; register_auth(app)`). domain.py is a fill-slot: the app's PERSONAS registry that both the login route and the frontend read from.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/auth/__init__.py",
+    "app/auth/routes.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/auth/domain.py",
+      "intent": "Define the app's PERSONAS registry (id, name, role, allowedPages[], allowedTools[]) and any credential defaults; the login route + frontend read from here."
+    }
+  ],
+  "requires": [],
+  "deps": { "python": [], "npm": [] }
+}

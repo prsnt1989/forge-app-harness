@@ -1,0 +1,16 @@
+{
+  "kind": "module",
+  "name": "report-store",
+  "side": "backend",
+  "description": "Report metadata + local-filesystem storage for generated reports. Ships an in-memory ReportsStore (ReportRecord metadata, most-recent-first) backed by files under deployment/reports/, plus a FastAPI router mounting /api/reports (list), /api/reports/upload (multipart save), GET/DELETE /api/reports/latest (per-session latest generated spec slot), GET /api/reports/files/{path} (download), and DELETE /api/reports/{id}. Pairs with the reportgen pipeline (which emits DocSpec/SheetSpec and calls set_latest_generated) and the frontend report-renderers module (which renders + uploads the file). register_agent(app) should app.include_router(reports_store.router). No cloud deps.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/reports_store/__init__.py",
+    "app/reports_store/store.py",
+    "app/reports_store/routes.py"
+  ],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": [], "npm": [] }
+}

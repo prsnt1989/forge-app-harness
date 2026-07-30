@@ -1,0 +1,13 @@
+{
+  "kind": "module",
+  "name": "graph-layout",
+  "side": "frontend",
+  "track": "agnostic",
+  "description": "Deterministic left-to-right (or top-to-bottom) hierarchical graph layout via Dagre. Pure function: takes React Flow nodes + edges, returns nodes with computed absolute {x,y} positions (top-left origin). No branding, no domain logic. Reused by any React Flow graph module (e.g. twin-graph). Exports layoutGraph, NODE_WIDTH, NODE_HEIGHT from src/lib/graphLayout.ts.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": ["src/lib/graphLayout.ts"],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": [], "npm": ["@xyflow/react", "@dagrejs/dagre"] }
+}

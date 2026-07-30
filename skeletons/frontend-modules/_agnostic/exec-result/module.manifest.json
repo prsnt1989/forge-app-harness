@@ -1,0 +1,13 @@
+{
+  "kind": "module",
+  "name": "exec-result",
+  "side": "frontend",
+  "track": "agnostic",
+  "description": "Structured agent-result contract. The typed ExecutivePresentation interface (headline, status pill, metric tiles, data table, prioritized actions, narrative) plus a React context + provider (AgentResultProvider / useAgentResult) that holds the current presentation and a dismiss flag. Types + state only, no UI kit — the visual renderer ships in the per-track modules (e.g. an exec-result panel for tailwind/fluent) and imports these types from '@/lib/execPresentation'. Uses createElement so the file stays a plain .ts with no JSX/kit dependency.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": ["src/lib/execPresentation.ts"],
+  "fillSlots": [],
+  "requires": [],
+  "deps": { "python": [], "npm": [] }
+}

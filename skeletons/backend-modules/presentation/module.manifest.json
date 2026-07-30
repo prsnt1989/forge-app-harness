@@ -1,0 +1,24 @@
+{
+  "kind": "module",
+  "name": "presentation",
+  "side": "backend",
+  "description": "LLM presenter pipeline: PresenterAgent transforms a specialist agent's result JSON into an ExecutivePresentation JSON (headline, status{label,color}, metrics[], charts[], table, actions[], narrative, optional workflow_status and action_type). No document files are produced — the ExecutivePresentation is rendered by the frontend exec-result module. Reuse verbatim; only refine app/presentation/domain.py.",
+  "root": "files",
+  "params": [],
+  "fixedFiles": [
+    "app/presentation/__init__.py",
+    "app/presentation/agents/__init__.py",
+    "app/presentation/agents/presenter.py"
+  ],
+  "fillSlots": [
+    {
+      "path": "app/presentation/domain.py",
+      "intent": "Refine DOMAIN_CONTEXT to a one-line noun phrase describing this organization so the presenter frames metrics, charts, and status in the domain's language. Raw context only — never canned presentation text or precomputed analysis; the presenter generates all content at runtime from the specialist result."
+    }
+  ],
+  "requires": [],
+  "deps": {
+    "python": ["openai"],
+    "npm": []
+  }
+}

@@ -1,0 +1,12 @@
+# {{project_name}}
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+deployment/data/
+deployment/outputs/
+*.db
+*.sqlite
+.DS_Store
